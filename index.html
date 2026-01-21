@@ -8,25 +8,6 @@
 
   <meta name="description" content="Lavanderia self service em São João del Rei. Lavagem e secagem por R$ 16,90. Praticidade e economia. Aberto todos os dias, das 5h às 0h.">
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-SEU_ID_AQUI"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-SEU_ID_AQUI');
-  </script>
-
-  <script>
-    function trackMapClick() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'conversion', {
-            'send_to': 'AW-SEU_ID_AQUI/SEU_LABEL_AQUI'
-        });
-      }
-      console.log("Track: Direcionando para o Google Maps...");
-    }
-  </script>
-
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
   <style>
@@ -41,18 +22,47 @@
       --shadow: 0 10px 30px rgba(0,0,0,0.08);
     }
 
-    /* Reset e Base */
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--dark); line-height: 1.6; }
-    .container { max-width: 1100px; margin: auto; padding: 20px; }
-    section { margin-bottom: 40px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
 
-    /* Tipografia */
-    h1 { font-size: 42px; line-height: 1.1; font-weight: 800; color: var(--dark); }
-    h2 { font-size: 32px; margin-bottom: 15px; font-weight: 800; }
-    p { font-size: 17px; color: var(--gray); }
+    body {
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
 
-    /* Botões Dinâmicos */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+
+    h1 {
+      font-size: 42px;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      font-weight: 800;
+    }
+
+    p {
+      font-size: 17px;
+      color: var(--gray);
+    }
+
+    /* BOTÕES */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -62,146 +72,223 @@
       text-decoration: none;
       font-weight: 800;
       font-size: 16px;
-      transition: all 0.3s ease;
-      cursor: pointer;
+      transition: 0.3s;
       border: none;
+      cursor: pointer;
       text-align: center;
     }
-    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(228, 88, 43, 0.3); }
-    .btn-maps { background: var(--primary); color: #fff; width: 100%; }
+
+    .btn-maps {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-maps:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
     .btn-outline {
-      background: transparent; color: var(--primary);
-      border: 2px solid var(--primary); margin-top: 20px;
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      margin-top: 20px;
     }
-    .btn-outline:hover { background: var(--primary); color: #fff; }
 
-    /* Layout Hero */
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* HERO AJUSTADO */
     .hero {
-      display: grid; grid-template-columns: 1.2fr 0.8fr;
-      background: var(--white); border-radius: var(--radius);
-      overflow: hidden; box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      min-height: 520px;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
     }
-    .hero-text { padding: 60px; display: flex; flex-direction: column; gap: 20px; }
-    .price-box { display: flex; gap: 15px; margin: 10px 0; }
-    .price { background: #111827; color: #fff; padding: 15px 25px; border-radius: 14px; flex: 1; }
-    .price span { display: block; font-size: 13px; text-transform: uppercase; opacity: .8; }
-    .price strong { font-size: 30px; }
-    .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Box de Conteúdo */
+    .hero-text {
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .price-box {
+      display: flex;
+      gap: 15px;
+      margin: 10px 0;
+    }
+
+    .price {
+      background: #111827;
+      color: #fff;
+      padding: 18px 25px;
+      border-radius: 14px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .price span {
+      display: block;
+      font-size: 13px;
+      opacity: 0.8;
+      margin-bottom: 4px;
+    }
+
+    .price strong {
+      font-size: 30px;
+    }
+
+    .hero-img {
+      height: 100%;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* BOX */
     .box {
-      background: var(--white); padding: 50px; border-radius: var(--radius);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
-      align-items: center; box-shadow: var(--shadow);
+      background: var(--white);
+      padding: 50px;
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      box-shadow: var(--shadow);
     }
-    .box img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
 
-    /* Container do Mapa Corrigido */
-    .map-container { width: 100%; height: 400px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 4px solid var(--white); }
+    .box img {
+      width: 100%;
+      border-radius: var(--radius);
+    }
 
-    /* Float Button */
+    /* MAPA */
+    .map-container {
+      width: 100%;
+      height: 400px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    /* BOTÃO FLUTUANTE */
     .float-btn {
-      position: fixed; bottom: 30px; right: 30px;
-      background: var(--primary); color: #fff;
-      padding: 15px 25px; border-radius: 50px;
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 800; text-decoration: none;
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: #fff;
+      padding: 15px 25px;
+      border-radius: 50px;
+      font-weight: 800;
+      text-decoration: none;
       box-shadow: 0 10px 25px rgba(224, 88, 43, 0.4);
-      z-index: 1000; transition: transform 0.3s ease;
+      z-index: 1000;
     }
 
-    /* Footer */
-    footer { background: #111827; color: #fff; padding: 60px 20px 30px; margin-top: 40px; }
+    /* FOOTER */
+    footer {
+      background: #111827;
+      color: #fff;
+      padding: 60px 20px 30px;
+    }
+
     .footer-content {
-      max-width: 1100px; margin: auto; display: grid;
-      grid-template-columns: 1.5fr 1fr; gap: 40px;
-      border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 40px;
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 40px;
     }
-    .footer-bottom { max-width: 1100px; margin: 20px auto 0; text-align: center; font-size: 14px; color: #6b7280; }
 
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    /* MOBILE */
     @media (max-width: 900px) {
-      .hero, .box, .footer-content { grid-template-columns: 1fr; }
-      .hero-img { order: -1; height: 250px; }
-      .float-btn { width: calc(100% - 40px); left: 20px; right: 20px; justify-content: center; }
+      .hero,
+      .box,
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-img {
+        height: 260px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .hero-text {
+        padding: 35px;
+      }
+
+      .float-btn {
+        left: 20px;
+        right: 20px;
+        text-align: center;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<a href="https://www.google.com/maps/dir//Novo+Ciclo+-+Av.+Sete+de+Setembro,+229+-+Matozinhos,+S%C3%A3o+João+del+Rei+-+MG" class="float-btn" target="_blank" onclick="trackMapClick()">
-  📍 COMO CHEGAR AGORA
-</a>
+<a href="#" class="float-btn">📍 COMO CHEGAR AGORA</a>
 
 <div class="container">
 
   <section class="hero">
     <div class="hero-text">
       <h1>Sua roupa limpa e seca em menos de 1 hora.</h1>
-      <p>A primeira lavanderia Self Service de São João del Rei. Economize tempo e dinheiro com máquinas profissionais.</p>
+      <p>A primeira lavanderia Self Service de São João del Rei.</p>
+
       <div class="price-box">
-        <div class="price"><span>LAVAGEM</span><strong>R$ 16,90</strong></div>
-        <div class="price"><span>SECAGEM</span><strong>R$ 16,90</strong></div>
+        <div class="price">
+          <span>Lavagem</span>
+          <strong>R$ 16,90</strong>
+        </div>
+        <div class="price">
+          <span>Secagem</span>
+          <strong>R$ 16,90</strong>
+        </div>
       </div>
-      <p>✅ Sabão e amaciante OMO/Comfort inclusos. <br>🕒 Aberto <strong>05:00 às 00:00</strong> (Todos os dias)</p>
-      <a href="https://www.google.com/maps/dir//Novo+Ciclo+-+Av.+Sete+de+Setembro,+229+-+Matozinhos,+S%C3%A3o+João+del+Rei+-+MG" target="_blank" class="btn btn-maps" onclick="trackMapClick()">
-        TRAÇAR ROTA PARA A LAVANDERIA
-      </a>
+
+      <p>✅ Produtos inclusos<br>🕒 05h às 00h – Todos os dias</p>
+
+      <a href="#" class="btn btn-maps">TRAÇAR ROTA</a>
     </div>
+
     <div class="hero-img">
       <img src="img/hero-interior.jpg" alt="Lavanderia Novo Ciclo">
     </div>
   </section>
 
-  <section class="box">
-    <div><img src="img/servicos-maquinas.jpg" alt="Máquinas Profissionais"></div>
-    <div>
-      <h2>É muito simples usar!</h2>
-      <p>Sem filas e sem burocracia. Você mesmo comanda tudo através do nosso terminal tecnológico.</p>
-      <ul style="list-style: none; margin: 20px 0; color: var(--gray);">
-        <li>⭐ Ambiente com Wi-Fi Grátis</li>
-        <li>⭐ Ar-condicionado</li>
-        <li>⭐ Estacionamento Fácil</li>
-      </ul>
-      <a href="https://www.google.com/maps/search/?api=1&query=Novo+Ciclo+Lavanderia+Sao+Joao+del+Rei" target="_blank" class="btn btn-outline" onclick="trackMapClick()">
-        VER LOCALIZAÇÃO NO MAPA
-      </a>
-    </div>
-  </section>
-
-  <section class="box">
-    <div>
-      <h2>Nossa Unidade</h2>
-      <p>📍 <strong>Av. Sete de Setembro, 229</strong><br>Matozinhos, São João del Rei – MG</p>
-      <p style="margin-top: 15px; font-size: 15px;">A Novo Ciclo está estrategicamente localizada para facilitar o seu dia.</p>
-      <a href="https://www.google.com/maps/dir//Novo+Ciclo+-+Av.+Sete+de+Setembro,+229+-+Matozinhos,+S%C3%A3o+João+del+Rei+-+MG" target="_blank" class="btn btn-maps" style="margin-top:20px;" onclick="trackMapClick()">
-        ABRIR NO GOOGLE MAPS
-      </a>
-    </div>
-    <div class="map-container">
-      <iframe 
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.1234567890!2d-44.250550!3d-21.127818!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9f539ece7edfa1%3A0x2f0a696ada34ea45!2sNovo%20Ciclo!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
-        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
-    </div>
-  </section>
-
 </div>
-
-<footer>
-  <div class="footer-content">
-    <div>
-      <h3 style="color:var(--primary)">Novo Ciclo Lavanderia</h3>
-      <p>Tecnologia e cuidado com as suas roupas.</p>
-    </div>
-    <div class="footer-info">
-      <h4>Funcionamento</h4>
-      <p>Segunda a Domingo: 05h às 00h</p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    &copy; 2026 Novo Ciclo Lavanderia | Desenvolvido por <strong>Luís Gustavo</strong>
-  </div>
-</footer>
 
 </body>
 </html>
